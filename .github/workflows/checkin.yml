@@ -1,0 +1,82 @@
+name: HoYoLAB daily check-in
+
+on:
+  schedule:
+    # The HoYoLAB day resets at 16:00 UTC (00:00 UTC+8). GitHub often starts
+    # scheduled runs late, so these use quiet minutes and there are two backups.
+    # Extra runs are safe: they report "already claimed".
+    - cron: '17 16 * * *'
+    - cron: '43 21 * * *'
+    - cron: '23 6 * * *'
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: 'Dry run: check your settings without contacting HoYoLAB'
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: hoyolab-daily-check-in
+  cancel-in-progress: false
+
+jobs:
+  check-in:
+    # The original template repository has no account, so its schedule is skipped.
+    if: github.event_name != 'schedule' || github.repository != 'clankclankclankclank/hoyolab-auto-checkin'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: '24'
+          package-manager-cache: false
+
+      - name: Check in
+        run: npm start
+        env:
+          HOYO_ACCOUNTS_JSON: ${{ secrets.HOYO_ACCOUNTS_JSON }}
+          COOKIE: ${{ secrets.COOKIE }}
+          GAMES: ${{ vars.GAMES }}
+          HOYOLAB_LANG: ${{ vars.HOYOLAB_LANG }}
+          NOTIFY_WHEN: ${{ vars.NOTIFY_WHEN }}
+          DISCORD_WEBHOOK: ${{ secrets.DISCORD_WEBHOOK }}
+          TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run }}
+
+  # Opens one issue when a live check-in fails and closes it when one succeeds.
+  # Kept separate so the job that reads your cookie cannot write to the repository.
+  alert:
+    needs: check-in
+    if: always() && !inputs.dry_run && contains(fromJSON('["success", "failure"]'), needs.check-in.result)
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      issues: write
+    steps:
+      - name: Update the failure issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          RESULT: ${{ needs.check-in.result }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          TITLE: HoYoLAB check-in failed
+        run: |
+          open=$(gh issue list --state open --limit 200 --json number,title \
+            --jq '[.[] | select(.title == env.TITLE)][0].number // empty')
+          if [ "$RESULT" = failure ] && [ -z "$open" ]; then
+            gh issue create --title "$TITLE" --body "A check-in did not finish. [Open the run]($RUN_URL) to see which game failed and why, then see Troubleshooting in the README.
+
+          This issue closes itself after the next successful check-in."
+          elif [ "$RESULT" = success ] && [ -n "$open" ]; then
+            gh issue close "$open" --comment "Check-ins are working again: $RUN_URL"
+          fi

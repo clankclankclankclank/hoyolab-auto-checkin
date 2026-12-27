@@ -1,0 +1,16 @@
+node_modules/
+dist/
+coverage/
+.env
+.env.*
+!.env.example
+*.log
+.DS_Store
+# Local desktop credentials (never commit)
+.hoyolab.local.json
+.hoyolab.local.json.*.tmp
+
+# Local encrypted credentials and private history
+.hoyolab.vault.json
+.hoyolab.vault.json.*.tmp
+.hoyolab.history.jsonl

@@ -1,0 +1,39 @@
+{
+  "name": "hoyolab-auto-checkin",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Claim your HoYoLAB daily check-in rewards automatically with GitHub Actions or a one-click desktop launcher.",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/clankclankclankclank/hoyolab-auto-checkin.git"
+  },
+  "bugs": "https://github.com/clankclankclankclank/hoyolab-auto-checkin/issues",
+  "homepage": "https://github.com/clankclankclankclank/hoyolab-auto-checkin#readme",
+  "keywords": [
+    "hoyolab",
+    "daily-check-in",
+    "genshin-impact",
+    "honkai-star-rail",
+    "zenless-zone-zero",
+    "github-actions"
+  ],
+  "engines": {
+    "node": ">=22.16.0"
+  },
+  "scripts": {
+    "start": "node --experimental-strip-types src/cli.ts",
+    "test": "node --experimental-strip-types --test tests/*.test.ts",
+    "typecheck": "tsc",
+    "check": "npm run typecheck && npm test",
+    "local": "node --experimental-strip-types src/desktop.ts",
+    "setup": "node --experimental-strip-types src/desktop.ts --setup",
+    "cookie": "node --experimental-strip-types src/cookie.ts",
+    "history": "node --experimental-strip-types src/desktop.ts --history"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.8",
+    "typescript": "^5.9.3"
+  }
+}
