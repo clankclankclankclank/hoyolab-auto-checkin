@@ -18,6 +18,16 @@ test('legacy multiline setup retains game lists independently', () => {
   assert.equal(parsed.accounts[1]?.name, 'Account 2');
 });
 
+test('COOKIE accepts requests pasted as cURL and keeps only the two login values', () => {
+  const bash = `curl 'https://www.hoyolab.com/home' \\\n  -b 'mi18nLang=en-us; ltoken_v2=v2_fake_test_token; other=PRIVATE; ltuid_v2=123' \\\n  -H 'user-agent: x'`;
+  const cmd = `curl ^"https://www.hoyolab.com/home^" ^\n  -b ^"ltuid_v2=456; ltoken_v2=v2_second^" ^\n  -H ^"user-agent: x^"`;
+  const parsed = loadConfiguration({ COOKIE: `${bash}\n\n${cmd}\n`, GAMES: 'gi\nhsr' });
+  assert.deepEqual(parsed.accounts.map(a => a.cookie), [COOKIE, 'ltuid_v2=456; ltoken_v2=v2_second']);
+  assert.deepEqual(parsed.accounts.map(a => a.games), [['gi'], ['hsr']]);
+  assert.throws(() => loadConfiguration({ COOKIE: "curl 'https://x' -b 'a=PRIVATE'", GAMES: 'gi' }), (error: Error) =>
+    /No ltuid_v2 and ltoken_v2/.test(error.message) && !error.message.includes('PRIVATE'));
+});
+
 test('legacy missing later game selection inherits the prior selection', () => {
   const parsed = loadConfiguration({ COOKIE: `${COOKIE}\n${COOKIE}`, GAMES: 'gi' });
   assert.deepEqual(parsed.accounts.map(a => a.games), [['gi'], ['gi']]);

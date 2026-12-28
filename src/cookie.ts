@@ -10,7 +10,7 @@ export function formatCookie(copied: string): string {
   const token = value('ltoken_v2');
   if (!uid || !token) {
     const missing = [!uid && 'ltuid_v2', !token && 'ltoken_v2'].filter(Boolean).join(' and ');
-    throw new Error(`No ${missing} in the clipboard. Sign in to HoYoLAB, copy the "home" request as cURL, then run this again.`);
+    throw new Error(`No ${missing} in the copied text. Sign in to HoYoLAB, copy the "home" request as cURL, then try again.`);
   }
   return `ltuid_v2=${uid}; ltoken_v2=${token}`;
 }

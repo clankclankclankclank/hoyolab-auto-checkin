@@ -1,3 +1,4 @@
+import { formatCookie } from './cookie.ts';
 import { parseGames } from './games.ts';
 import type { Account, Configuration, GameCode } from './types.ts';
 
@@ -57,7 +58,10 @@ function jsonAccounts(raw: string, defaultLanguage: string): Account[] {
 }
 
 function legacyAccounts(rawCookies: string, rawGames: string, defaultLanguage: string): Account[] {
-  const cookies = rawCookies.split(/\r?\n/).map(x => x.trim()).filter(Boolean);
+  // Accepts a request pasted as cURL, which spans many lines, or one cookie per line.
+  const cookies = /^\s*curl\s/i.test(rawCookies)
+    ? rawCookies.trim().split(/^(?=[ \t]*curl\s)/im).map(formatCookie)
+    : rawCookies.split(/\r?\n/).map(x => x.trim()).filter(Boolean);
   if (cookies.length === 0 || cookies.length > 20) throw new Error('COOKIE must contain 1–20 accounts.');
   const lines = rawGames.split(/\r?\n/).map(x => x.trim());
   let previous: GameCode[] | null = null;
