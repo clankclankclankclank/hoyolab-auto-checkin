@@ -12,7 +12,7 @@ Free on GitHub Actions, with your PC off.</p>
 </p>
 <p align="center">
   <a href="#set-up-on-github-actions"><b>Set up</b></a>
-  &nbsp;·&nbsp; <a href="#optional-settings">Discord and Telegram</a>
+  &nbsp;·&nbsp; <a href="#get-results-in-discord">Discord</a>
   &nbsp;·&nbsp; <a href="#several-accounts">Several accounts</a>
   &nbsp;·&nbsp; <a href="#run-it-on-your-computer-instead">Run on your PC</a>
   &nbsp;·&nbsp; <a href="#troubleshooting">Troubleshooting</a>
@@ -107,6 +107,14 @@ To change the times, edit the `cron` lines in [`checkin.yml`](.github/workflows/
 `de-de`, `en-us`, `es-es`, `fr-fr`, `id-id`, `it-it`, `ja-jp`, `ko-kr`, `pt-pt`, `ru-ru`, `th-th`, `tr-tr`, `vi-vn`, `zh-cn`, `zh-tw`
 
 </details>
+
+### Get results in Discord
+
+1. In your Discord server, open **Server Settings → Integrations → Webhooks**, create a webhook, pick its channel and copy its URL.
+2. In your copy of this repository, add the URL as a secret named `DISCORD_WEBHOOK`.
+3. To get a message after every run, add a variable named `NOTIFY_WHEN` with the value `always`. Without it, you only hear about failures.
+
+Anyone with the URL can post in that channel, so keep it a secret. Dry runs don't send messages.
 
 ### Several accounts
 
