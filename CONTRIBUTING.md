@@ -28,6 +28,6 @@ npm run check
 | `src/config.ts` | Reads and validates settings |
 | `src/notify.ts` | Discord and Telegram messages |
 | `src/vault.ts` | Encrypted local storage |
-| `src/cookie.ts` | `npm run cookie` |
+| `src/cookie.ts` | Finds the login values in a copied request, and `npm run cookie` |
 
 To add a game, add its code in `src/types.ts` and its check-in URL in `src/games.ts`, then update the README.
