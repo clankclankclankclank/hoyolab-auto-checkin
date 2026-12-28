@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="HoYoLAB Auto Check-in">
+  <rect x="50" y="50" width="412" height="412" rx="94" fill="#ff5c7a"/>
+  <g transform="rotate(-6 256 262)">
+    <rect x="130" y="138" width="252" height="264" rx="40" fill="#fff7ef"/>
+    <path fill="#2a1747" d="M130 196v-18a40 40 0 0 1 40-40h172a40 40 0 0 1 40 40v18z"/>
+    <path stroke="#ffc02e" stroke-width="22" stroke-linecap="round" d="M200 116v44M312 116v44"/>
+    <path fill="#ffc02e" d="M256 209Q288.6 264.4 344 297Q288.6 329.6 256 385Q223.4 329.6 168 297Q223.4 264.4 256 209z"/>
+    <path fill="none" stroke="#2a1747" stroke-width="21" stroke-linecap="round" stroke-linejoin="round" d="M225 299l22 22 41-45"/>
+  </g>
+</svg>
