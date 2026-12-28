@@ -14,6 +14,7 @@ test('each account/game is isolated; one bad result does not prevent following g
   let call = 0;
   const results = await runAccounts(accounts, {
     fetcher: async (_url, init) => {
+      if (init?.method !== 'POST') return new Response('{}');
       seenCookies.push((init?.headers as Record<string, string>).cookie);
       call++;
       return new Response(JSON.stringify({ retcode: call === 1 ? -100 : 0 }));

@@ -30,6 +30,22 @@ function needsCaptcha(data: any): boolean {
   return risk?.is_risk === true || Number(risk?.risk_code ?? 0) !== 0;
 }
 
+/** Names the reward just claimed. Any problem here is ignored: the check-in itself already worked. */
+async function claimedReward(signUrl: URL, get: (url: URL) => Promise<Response>): Promise<string | undefined> {
+  const read = async (page: 'info' | 'home') => {
+    const url = new URL(signUrl);
+    url.pathname = url.pathname.replace(/sign$/, page);
+    return (await (await get(url)).json()).data;
+  };
+  try {
+    const day = (await read('info')).total_sign_day;
+    const { name, cnt } = (await read('home')).awards[day - 1];
+    return name && cnt ? `Reward claimed: ${name} ×${cnt} (day ${day}).` : undefined;
+  } catch {
+    return undefined;
+  }
+}
+
 export async function checkIn(account: Account, game: GameCode, opts: CheckinOptions = {}): Promise<CheckinResult> {
   const fetcher = opts.fetcher ?? fetch;
   const sleep = opts.sleep ?? delay;
@@ -44,20 +60,22 @@ export async function checkIn(account: Account, game: GameCode, opts: CheckinOpt
   const actId = url.searchParams.get('act_id');
   url.searchParams.set('lang', account.language);
 
+  const headers = {
+    accept: 'application/json, text/plain, */*',
+    'content-type': 'application/json;charset=UTF-8',
+    origin: 'https://act.hoyolab.com',
+    referer: 'https://act.hoyolab.com/',
+    'x-rpc-signgame': GAMES[game].signGame ?? game,
+    'user-agent': 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/126.0.0.0 Safari/537.36',
+    cookie: account.cookie,
+  };
+
   for (let attempt = 1; attempt <= maxAttempts; attempt++) {
     let response: Response;
     try {
       response = await fetcher(url, {
         method: 'POST',
-        headers: {
-          accept: 'application/json, text/plain, */*',
-          'content-type': 'application/json;charset=UTF-8',
-          origin: 'https://act.hoyolab.com',
-          referer: 'https://act.hoyolab.com/',
-          'x-rpc-signgame': GAMES[game].signGame ?? game,
-          'user-agent': 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/126.0.0.0 Safari/537.36',
-          cookie: account.cookie,
-        },
+        headers,
         body: JSON.stringify({ lang: account.language, act_id: actId }),
         signal: AbortSignal.timeout(timeoutMs),
       });
@@ -91,7 +109,9 @@ export async function checkIn(account: Account, game: GameCode, opts: CheckinOpt
     const retcode = Number((data as { retcode: unknown }).retcode);
     if (!Number.isFinite(retcode)) return result('failed', 'Invalid HoYoLAB response code.', attempt);
     const mapped = statusForCode(retcode === 0 && needsCaptcha((data as { data?: unknown }).data) ? 1034 : retcode);
-    return result(mapped.status, mapped.detail, attempt, { retcode, httpStatus: response.status });
+    const reward = mapped.status === 'checked_in'
+      ? await claimedReward(url, page => fetcher(page, { headers, signal: AbortSignal.timeout(timeoutMs) })) : undefined;
+    return result(mapped.status, reward ?? mapped.detail, attempt, { retcode, httpStatus: response.status });
   }
   return result('failed', 'Retry attempts exhausted.', maxAttempts);
 }

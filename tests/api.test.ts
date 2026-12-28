@@ -10,6 +10,7 @@ test('sends correct HoYoLAB URL, headers and body; does not log a cookie', async
   let seenUrl = '';
   let seenInit: RequestInit | undefined;
   const fetcher: Fetcher = async (url, init) => {
+    if (init?.method !== 'POST') return json(0);
     seenUrl = String(url);
     seenInit = init;
     return json(0);
@@ -99,4 +100,25 @@ test('Petit Planet sends the game name its server expects', async () => {
     return json(-5003);
   } });
   assert.equal(signGame, 'hyg');
+});
+
+test('a new claim names the reward for that day', async () => {
+  const fetcher: Fetcher = async (url, init) => {
+    if (init?.method === 'POST') return json(0);
+    const { pathname, searchParams } = new URL(String(url));
+    assert.equal(searchParams.get('act_id'), 'e202102251931481');
+    return Response.json({ retcode: 0, data: pathname === '/event/sol/info'
+      ? { total_sign_day: 2, is_sign: true }
+      : { awards: [{ name: 'Mora', cnt: 5000 }, { name: 'Primogem', cnt: 20 }] } });
+  };
+  assert.equal((await checkIn(account, 'gi', { fetcher })).detail, 'Reward claimed: Primogem ×20 (day 2).');
+});
+
+test('a failed reward lookup never turns a claim into a failure', async () => {
+  const result = await checkIn(account, 'gi', { fetcher: async (_url, init) => {
+    if (init?.method === 'POST') return json(0);
+    throw new Error('offline');
+  } });
+  assert.equal(result.status, 'checked_in');
+  assert.equal(result.detail, 'Reward claimed successfully.');
 });
