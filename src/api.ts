@@ -18,6 +18,7 @@ function statusForCode(code: number): { status: CheckinStatus; detail: string } 
     case -5003: return { status: 'already_claimed', detail: 'Already claimed today.' };
     case -100: return { status: 'auth_expired', detail: 'Session expired. Refresh your HoYoLAB cookie.' };
     case -10002: return { status: 'not_played', detail: 'No account/character found for this game.' };
+    case -500012: return { status: 'failed', detail: 'This check-in event has ended. Look for an update to this project.' };
     case 1034: return { status: 'verification_required', detail: 'HoYoLAB verification required. Check in manually.' };
     default: return { status: 'failed', detail: `HoYoLAB returned code ${code}.` };
   }

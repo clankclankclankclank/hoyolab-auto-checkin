@@ -85,3 +85,9 @@ test('a captcha inside a "success" reply is not reported as claimed', async () =
   const clean = { code: 'ok', risk_code: 0, gt: '', challenge: '', success: 0, is_risk: false };
   assert.equal((await checkIn(account, 'gi', { fetcher: async () => Response.json({ retcode: 0, data: clean }) })).status, 'checked_in');
 });
+
+test('an ended check-in event says so', async () => {
+  const result = await checkIn(account, 'gi', { fetcher: async () => json(-500012) });
+  assert.equal(result.status, 'failed');
+  assert.match(result.detail, /event has ended/);
+});
