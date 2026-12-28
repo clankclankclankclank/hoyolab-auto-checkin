@@ -23,6 +23,12 @@ function statusForCode(code: number): { status: CheckinStatus; detail: string } 
   }
 }
 
+/** HoYoLAB can answer "OK" yet claim nothing, because it wants a captcha first. */
+function needsCaptcha(data: any): boolean {
+  const risk = data?.gt_result ?? data;
+  return risk?.is_risk === true || Number(risk?.risk_code ?? 0) !== 0;
+}
+
 export async function checkIn(account: Account, game: GameCode, opts: CheckinOptions = {}): Promise<CheckinResult> {
   const fetcher = opts.fetcher ?? fetch;
   const sleep = opts.sleep ?? delay;
@@ -83,7 +89,7 @@ export async function checkIn(account: Account, game: GameCode, opts: CheckinOpt
     }
     const retcode = Number((data as { retcode: unknown }).retcode);
     if (!Number.isFinite(retcode)) return result('failed', 'Invalid HoYoLAB response code.', attempt);
-    const mapped = statusForCode(retcode);
+    const mapped = statusForCode(retcode === 0 && needsCaptcha((data as { data?: unknown }).data) ? 1034 : retcode);
     return result(mapped.status, mapped.detail, attempt, { retcode, httpStatus: response.status });
   }
   return result('failed', 'Retry attempts exhausted.', maxAttempts);

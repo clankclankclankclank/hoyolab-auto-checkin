@@ -75,3 +75,13 @@ test('dry run makes zero HTTP calls', async () => {
   assert.equal(result.status, 'dry_run');
   assert.equal(result.attempts, 0);
 });
+
+test('a captcha inside a "success" reply is not reported as claimed', async () => {
+  const captcha = { risk_code: 5001, gt: 'x', challenge: 'y', success: 1, is_risk: true };
+  for (const data of [captcha, { gt_result: captcha }]) {
+    const result = await checkIn(account, 'gi', { fetcher: async () => Response.json({ retcode: 0, message: 'OK', data }) });
+    assert.equal(result.status, 'verification_required');
+  }
+  const clean = { code: 'ok', risk_code: 0, gt: '', challenge: '', success: 0, is_risk: false };
+  assert.equal((await checkIn(account, 'gi', { fetcher: async () => Response.json({ retcode: 0, data: clean }) })).status, 'checked_in');
+});
