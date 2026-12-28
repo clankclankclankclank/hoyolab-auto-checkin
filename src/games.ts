@@ -1,6 +1,6 @@
-import type { GameCode } from './types.ts';
+import { GAME_CODES, type GameCode } from './types.ts';
 
-export const GAMES: Record<GameCode, { title: string; url: string }> = {
+export const GAMES: Record<GameCode, { title: string; url: string; signGame?: string }> = {
   gi: {
     title: 'Genshin Impact',
     url: 'https://sg-hk4e-api.hoyolab.com/event/sol/sign?act_id=e202102251931481',
@@ -21,6 +21,11 @@ export const GAMES: Record<GameCode, { title: string; url: string }> = {
     title: 'Tears of Themis',
     url: 'https://sg-public-api.hoyolab.com/event/luna/os/sign?act_id=e202202281857121',
   },
+  petit: {
+    title: 'Petit Planet',
+    url: 'https://sg-act-public-api.hoyolab.com/event/luna/hyg/os/sign?act_id=e202611201450041',
+    signGame: 'hyg', // The server rejects any other name for this game.
+  },
 };
 
 const ALIASES: Record<string, GameCode> = {
@@ -29,6 +34,7 @@ const ALIASES: Record<string, GameCode> = {
   zzz: 'zzz', zenless: 'zzz', 'zenless-zone-zero': 'zzz',
   hi3: 'hi3', hi3rd: 'hi3', honkai3rd: 'hi3',
   tot: 'tot', themis: 'tot', 'tears-of-themis': 'tot',
+  petit: 'petit', 'petit-planet': 'petit',
 };
 
 export function parseGames(input: string | string[]): GameCode[] {
@@ -39,7 +45,7 @@ export function parseGames(input: string | string[]): GameCode[] {
   const games = new Set<GameCode>();
   for (const word of words) {
     const game = ALIASES[word];
-    if (!game) throw new Error(`Unknown game code in configuration. Use gi, hsr, zzz, hi3 or tot.`);
+    if (!game) throw new Error(`Unknown game code in configuration. Use ${GAME_CODES.join(', ')}.`);
     games.add(game);
   }
   return [...games];

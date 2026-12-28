@@ -7,7 +7,8 @@ const COOKIE = 'ltuid_v2=123; ltoken_v2=v2_fake_test_token';
 
 test('game aliases, separators and duplicates are normalized', () => {
   assert.deepEqual(parseGames('GI, starrail zzz gi'), ['gi', 'hsr', 'zzz']);
-  assert.throws(() => parseGames('badgame'), /Unknown game code/);
+  assert.deepEqual(parseGames('petit petit-planet'), ['petit']);
+  assert.throws(() => parseGames('badgame'), /Unknown game code.*tot, petit/);
   assert.throws(() => parseGames(''), /At least one game/);
 });
 

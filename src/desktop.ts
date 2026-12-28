@@ -11,10 +11,10 @@ import { localConfigPath, readLocalAccounts, saveLocalAccounts } from './local-c
 import { sendNotifications } from './notify.ts';
 import { formatLine } from './report.ts';
 import { hasFailures, runAccounts } from './runner.ts';
-import type { Account } from './types.ts';
+import { GAME_CODES, type Account } from './types.ts';
 
 const LOGIN_URL = 'https://www.hoyolab.com/home';
-const ALL_GAMES = 'gi hsr zzz hi3 tot';
+const ALL_GAMES = GAME_CODES.join(' ');
 
 function openOfficialWebsite(): boolean {
   try {
@@ -84,7 +84,7 @@ async function setup(): Promise<Account[]> {
     const name = (await ask(`Account label [Account ${index}]: `)) || `Account ${index}`;
     const uid = await ask('ltuid_v2 value: ');
     const token = await askSecret('ltoken_v2 value (hidden): ');
-    const games = (await ask(`Games (gi hsr zzz hi3 tot) [ALL]: `)) || ALL_GAMES;
+    const games = (await ask(`Games (${ALL_GAMES}) [ALL]: `)) || ALL_GAMES;
     const locale = (await ask('Language [en-us]: ')) || 'en-us';
     try {
       const account = loadConfiguration({

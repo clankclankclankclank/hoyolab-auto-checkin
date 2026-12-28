@@ -1,4 +1,4 @@
-export const GAME_CODES = ['gi', 'hsr', 'zzz', 'hi3', 'tot'] as const;
+export const GAME_CODES = ['gi', 'hsr', 'zzz', 'hi3', 'tot', 'petit'] as const;
 export type GameCode = (typeof GAME_CODES)[number];
 
 export type CheckinStatus =

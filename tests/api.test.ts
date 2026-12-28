@@ -91,3 +91,12 @@ test('an ended check-in event says so', async () => {
   assert.equal(result.status, 'failed');
   assert.match(result.detail, /event has ended/);
 });
+
+test('Petit Planet sends the game name its server expects', async () => {
+  let signGame = '';
+  await checkIn(account, 'petit', { fetcher: async (_url, init) => {
+    signGame = (init?.headers as Record<string, string>)['x-rpc-signgame']!;
+    return json(-5003);
+  } });
+  assert.equal(signGame, 'hyg');
+});

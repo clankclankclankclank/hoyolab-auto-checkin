@@ -54,7 +54,7 @@ export async function checkIn(account: Account, game: GameCode, opts: CheckinOpt
           'content-type': 'application/json;charset=UTF-8',
           origin: 'https://act.hoyolab.com',
           referer: 'https://act.hoyolab.com/',
-          'x-rpc-signgame': game,
+          'x-rpc-signgame': GAMES[game].signGame ?? game,
           'user-agent': 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/126.0.0.0 Safari/537.36',
           cookie: account.cookie,
         },
