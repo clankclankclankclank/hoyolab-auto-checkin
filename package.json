@@ -1,9 +1,9 @@
 {
   "name": "hoyolab-auto-checkin",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "private": true,
   "type": "module",
-  "description": "Claim your HoYoLAB daily check-in rewards automatically with GitHub Actions or a one-click desktop launcher.",
+  "description": "Claims HoYoLAB daily check-in rewards for Genshin Impact, Honkai: Star Rail, Zenless Zone Zero, Honkai Impact 3rd, Tears of Themis and Petit Planet. Free on GitHub Actions.",
   "license": "MIT",
   "repository": {
     "type": "git",
@@ -17,6 +17,8 @@
     "genshin-impact",
     "honkai-star-rail",
     "zenless-zone-zero",
+    "petit-planet",
+    "hoyoverse",
     "github-actions"
   ],
   "engines": {
