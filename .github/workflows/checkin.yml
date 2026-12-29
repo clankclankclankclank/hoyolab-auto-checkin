@@ -25,7 +25,7 @@ concurrency:
 jobs:
   check-in:
     # The original template repository has no account, so its schedule is skipped.
-    if: github.event_name != 'schedule' || github.repository != 'clankclankclankclank/hoyolab-auto-checkin'
+    if: github.event_name != 'schedule' || github.repository != 'harumasa/hoyolab-auto-checkin'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:

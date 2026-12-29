@@ -7,10 +7,10 @@
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/clankclankclankclank/hoyolab-auto-checkin.git"
+    "url": "git+https://github.com/harumasa/hoyolab-auto-checkin.git"
   },
-  "bugs": "https://github.com/clankclankclankclank/hoyolab-auto-checkin/issues",
-  "homepage": "https://github.com/clankclankclankclank/hoyolab-auto-checkin#readme",
+  "bugs": "https://github.com/harumasa/hoyolab-auto-checkin/issues",
+  "homepage": "https://github.com/harumasa/hoyolab-auto-checkin#readme",
   "keywords": [
     "hoyolab",
     "daily-check-in",

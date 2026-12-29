@@ -8,7 +8,7 @@ Free on GitHub Actions, with your PC off.</p>
   <img src="docs/badges/games.svg" alt="6 games">
   <img src="docs/badges/dependencies.svg" alt="No dependencies">
   <a href="LICENSE"><img src="docs/badges/license.svg" alt="MIT license"></a>
-  <a href="https://github.com/clankclankclankclank/hoyolab-auto-checkin/actions/workflows/test.yml"><img src="https://github.com/clankclankclankclank/hoyolab-auto-checkin/actions/workflows/test.yml/badge.svg" alt="Test status"></a>
+  <a href="https://github.com/harumasa/hoyolab-auto-checkin/actions/workflows/test.yml"><img src="https://github.com/harumasa/hoyolab-auto-checkin/actions/workflows/test.yml/badge.svg" alt="Test status"></a>
 </p>
 <p align="center">
   <a href="#set-up-on-github-actions"><b>Set up</b></a>
@@ -49,7 +49,7 @@ You need a GitHub account and a computer with Chrome, Edge or Firefox.
 
 ### 1. Make your own private copy
 
-Click **[Use this template](https://github.com/clankclankclankclank/hoyolab-auto-checkin/generate)** and choose **Private**.
+Click **[Use this template](https://github.com/harumasa/hoyolab-auto-checkin/generate)** and choose **Private**.
 
 Don't use a fork: forks of a public repository are public, so anyone could read your run logs. GitHub also turns off schedules in public repositories after 60 days without activity.
 
@@ -145,7 +145,7 @@ A copy made from a template doesn't update itself. To get a [newer version](CHAN
 
 ## Run it on your computer instead
 
-1. Install [Node.js 24](https://nodejs.org/en/download), then [download this repository](https://github.com/clankclankclankclank/hoyolab-auto-checkin/archive/refs/heads/main.zip) and extract it.
+1. Install [Node.js 24](https://nodejs.org/en/download), then [download this repository](https://github.com/harumasa/hoyolab-auto-checkin/archive/refs/heads/main.zip) and extract it.
 2. Start the launcher:
    - **Windows:** double-click `Run Check-ins.bat`
    - **macOS:** double-click `Run Check-ins.command`. If macOS blocks it, run `sh run-checkins.sh` in a terminal
@@ -176,7 +176,7 @@ After that, start the launcher whenever you want to check in. Your cookie stays 
 | `Rate limited by HoYoLAB` | Wait for the next run |
 | `This check-in event has ended` | HoYoLAB moved the check-in to a new page. See [Updating](#updating) |
 
-Still stuck? [Open an issue](https://github.com/clankclankclankclank/hoyolab-auto-checkin/issues/new/choose), without your cookie.
+Still stuck? [Open an issue](https://github.com/harumasa/hoyolab-auto-checkin/issues/new/choose), without your cookie.
 
 ## Contributing
 
